@@ -17,28 +17,28 @@
   <div class="container">
     <div class="card">
       <h2>⚡ Électrique</h2>
-      <input id="prix_elec" placeholder="Prix (€)">
-      <input id="conso_elec" placeholder="kWh / 100km">
-      <input id="energie_elec" placeholder="€/kWh">
-      <input id="revision_elec" placeholder="Révision / an">
-      <input id="assurance_elec" placeholder="Assurance / an">
-      <input id="aide_elec" placeholder="Aides (€)">
+      <input type="number" min="0" step="any" id="prix_elec" placeholder="Prix (€)">
+      <input type="number" min="0" step="any" id="conso_elec" placeholder="kWh / 100km">
+      <input type="number" min="0" step="any" id="energie_elec" placeholder="€/kWh">
+      <input type="number" min="0" step="any" id="revision_elec" placeholder="Révision / an">
+      <input type="number" min="0" step="any" id="assurance_elec" placeholder="Assurance / an">
+      <input type="number" min="0" step="any" id="aide_elec" placeholder="Aides (€)">
     </div>
 
     <div class="card">
       <h2>⛽ Thermique</h2>
-      <input id="prix_therm" placeholder="Prix (€)">
-      <input id="conso_therm" placeholder="L / 100km">
-      <input id="energie_therm" placeholder="€/L">
-      <input id="revision_therm" placeholder="Révision / an">
-      <input id="assurance_therm" placeholder="Assurance / an">
-      <input id="aide_therm" placeholder="Aides (€)">
+      <input type="number" min="0" step="any" id="prix_therm" placeholder="Prix (€)">
+      <input type="number" min="0" step="any" id="conso_therm" placeholder="L / 100km">
+      <input type="number" min="0" step="any" id="energie_therm" placeholder="€/L">
+      <input type="number" min="0" step="any" id="revision_therm" placeholder="Révision / an">
+      <input type="number" min="0" step="any" id="assurance_therm" placeholder="Assurance / an">
+      <input type="number" min="0" step="any" id="aide_therm" placeholder="Aides (€)">
     </div>
   </div>
 
   <div class="controls">
-    <input id="km" placeholder="Km / an">
-    <input id="duree" placeholder="Durée (années)">
+    <input type="number" min="0" step="any" id="km" placeholder="Km / an">
+    <input type="number" min="1" step="any" id="duree" placeholder="Durée (années)">
 
     <div class="buttons">
       <button id="btnCalcul">Calculer</button>
