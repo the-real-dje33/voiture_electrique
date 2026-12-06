@@ -5,7 +5,8 @@ const fields = [
 ];
 
 function getValue(id){
-  return parseFloat(document.getElementById(id).value);
+  const v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) ? 0 : v;
 }
 
 function saveData(){
@@ -29,7 +30,9 @@ function resetData(){
 }
 
 function validateInputs(){
-  return fields.every(id => !isNaN(getValue(id)));
+  if(fields.some(id => getValue(id) < 0)) return "negative";
+  if(getValue('duree') < 1) return "duree";
+  return null;
 }
 
 function getVehicle(prefix){
@@ -73,27 +76,34 @@ function draw(duree,e,t){
     data:{
       labels:Array.from({length:duree},(_,i)=>`Année ${i+1}`),
       datasets:[
-        {label:'Électrique',data:e,tension:0.4},
-        {label:'Thermique',data:t,tension:0.4}
+        {label:'Électrique',data:e,tension:0.4,borderColor:'#16a34a',backgroundColor:'#16a34a'},
+        {label:'Thermique',data:t,tension:0.4,borderColor:'#ea580c',backgroundColor:'#ea580c'}
       ]
     },
     options:{animation:{duration:1200}}
   });
 }
 
+function formatEUR(v){
+  return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
+}
+
 function showResults(e,t,be){
-  result_elec.textContent=`Total électrique : ${Math.round(e.at(-1))} €`;
-  result_therm.textContent=`Total thermique : ${Math.round(t.at(-1))} €`;
-  rentabilite.textContent=be?`Rentable année ${be}`:"Non rentable";
+  resultElec.textContent=`Total électrique : ${formatEUR(e.at(-1))}`;
+  resultTherm.textContent=`Total thermique : ${formatEUR(t.at(-1))}`;
+  rentabiliteEl.textContent=be?`Rentable année ${be}`:"Non rentable";
 }
 
 function calculer(){
-  if(!validateInputs()){
-    error.textContent="Remplis correctement tous les champs";
+  const invalid = validateInputs();
+  if(invalid){
+    errorEl.textContent = invalid === "negative"
+      ? "Aucune valeur négative autorisée"
+      : "La durée doit être d'au moins 1 an";
     return;
   }
 
-  error.textContent="";
+  errorEl.textContent="";
 
   const km=getValue('km');
   const duree=getValue('duree');
@@ -109,6 +119,21 @@ function calculer(){
 
   saveData();
 }
+
+const resultElec = document.getElementById('result_elec');
+const resultTherm = document.getElementById('result_therm');
+const rentabiliteEl = document.getElementById('rentabilite');
+const errorEl = document.getElementById('error');
+const btnCalcul = document.getElementById('btnCalcul');
+const btnReset = document.getElementById('btnReset');
+
+let debounceTimer;
+fields.forEach(id => {
+  document.getElementById(id).addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(calculer, 300);
+  });
+});
 
 btnCalcul.addEventListener('click',calculer);
 btnReset.addEventListener('click',resetData);
