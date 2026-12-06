@@ -9,105 +9,111 @@
 </head>
 <body>
 
+<div class="bg-glow glow-elec"></div>
+<div class="bg-glow glow-therm"></div>
+
 <div class="app">
-  <h1>🚗 Comparateur de coût</h1>
-  <p class="subtitle">Électrique vs Thermique sur plusieurs années</p>
+  <header class="header">
+    <h1>Comparateur VE / VT</h1>
+    <p class="subtitle">Coût total de possession : électrique vs thermique</p>
+  </header>
 
   <div class="container">
-    <div class="card card-elec">
-      <h2>⚡ Électrique</h2>
+    <section class="card card-elec">
+      <h2><span class="dot"></span>Véhicule électrique</h2>
       <div class="fields">
         <div class="field">
           <label for="prix_elec">Prix d'achat</label>
-          <div class="input-wrap"><input id="prix_elec" type="number" min="0" step="any"><span class="unit">€</span></div>
+          <div class="input-wrap"><input id="prix_elec" type="number" min="0" step="any" placeholder="30000"><span class="unit">€</span></div>
         </div>
         <div class="field">
           <label for="conso_elec">Consommation</label>
-          <div class="input-wrap"><input id="conso_elec" type="number" min="0" step="any"><span class="unit">kWh/100 km</span></div>
+          <div class="input-wrap"><input id="conso_elec" type="number" min="0" step="any" placeholder="15"><span class="unit">kWh/100 km</span></div>
         </div>
         <div class="field">
           <label for="energie_elec">Prix de l'électricité</label>
-          <div class="input-wrap"><input id="energie_elec" type="number" min="0" step="any"><span class="unit">€/kWh</span></div>
+          <div class="input-wrap"><input id="energie_elec" type="number" min="0" step="any" placeholder="0,20"><span class="unit">€/kWh</span></div>
         </div>
         <div class="field">
           <label for="revision_elec">Révision</label>
-          <div class="input-wrap"><input id="revision_elec" type="number" min="0" step="any"><span class="unit">€/an</span></div>
+          <div class="input-wrap"><input id="revision_elec" type="number" min="0" step="any" placeholder="300"><span class="unit">€/an</span></div>
         </div>
         <div class="field">
           <label for="assurance_elec">Assurance</label>
-          <div class="input-wrap"><input id="assurance_elec" type="number" min="0" step="any"><span class="unit">€/an</span></div>
+          <div class="input-wrap"><input id="assurance_elec" type="number" min="0" step="any" placeholder="500"><span class="unit">€/an</span></div>
         </div>
         <div class="field">
           <label for="aide_elec">Aides à l'achat</label>
-          <div class="input-wrap"><input id="aide_elec" type="number" min="0" step="any"><span class="unit">€</span></div>
+          <div class="input-wrap"><input id="aide_elec" type="number" min="0" step="any" placeholder="5000"><span class="unit">€</span></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card card-therm">
-      <h2>⛽ Thermique</h2>
+    <section class="card card-therm">
+      <h2><span class="dot"></span>Véhicule thermique</h2>
       <div class="fields">
         <div class="field">
           <label for="prix_therm">Prix d'achat</label>
-          <div class="input-wrap"><input id="prix_therm" type="number" min="0" step="any"><span class="unit">€</span></div>
+          <div class="input-wrap"><input id="prix_therm" type="number" min="0" step="any" placeholder="25000"><span class="unit">€</span></div>
         </div>
         <div class="field">
           <label for="conso_therm">Consommation</label>
-          <div class="input-wrap"><input id="conso_therm" type="number" min="0" step="any"><span class="unit">L/100 km</span></div>
+          <div class="input-wrap"><input id="conso_therm" type="number" min="0" step="any" placeholder="6"><span class="unit">L/100 km</span></div>
         </div>
         <div class="field">
           <label for="energie_therm">Prix du carburant</label>
-          <div class="input-wrap"><input id="energie_therm" type="number" min="0" step="any"><span class="unit">€/L</span></div>
+          <div class="input-wrap"><input id="energie_therm" type="number" min="0" step="any" placeholder="1,80"><span class="unit">€/L</span></div>
         </div>
         <div class="field">
           <label for="revision_therm">Révision</label>
-          <div class="input-wrap"><input id="revision_therm" type="number" min="0" step="any"><span class="unit">€/an</span></div>
+          <div class="input-wrap"><input id="revision_therm" type="number" min="0" step="any" placeholder="600"><span class="unit">€/an</span></div>
         </div>
         <div class="field">
           <label for="assurance_therm">Assurance</label>
-          <div class="input-wrap"><input id="assurance_therm" type="number" min="0" step="any"><span class="unit">€/an</span></div>
+          <div class="input-wrap"><input id="assurance_therm" type="number" min="0" step="any" placeholder="400"><span class="unit">€/an</span></div>
         </div>
         <div class="field">
           <label for="aide_therm">Aides à l'achat</label>
-          <div class="input-wrap"><input id="aide_therm" type="number" min="0" step="any"><span class="unit">€</span></div>
+          <div class="input-wrap"><input id="aide_therm" type="number" min="0" step="any" placeholder="0"><span class="unit">€</span></div>
         </div>
       </div>
-    </div>
+    </section>
   </div>
 
-  <div class="card controls-card">
-    <div class="fields">
+  <section class="card controls-card">
+    <div class="fields controls-fields">
       <div class="field">
         <label for="km">Kilométrage annuel</label>
-        <div class="input-wrap"><input id="km" type="number" min="0" step="any"><span class="unit">km/an</span></div>
+        <div class="input-wrap"><input id="km" type="number" min="0" step="any" placeholder="15000"><span class="unit">km/an</span></div>
       </div>
       <div class="field">
         <label for="duree">Durée de possession</label>
-        <div class="input-wrap"><input id="duree" type="number" min="1" step="1"><span class="unit">ans</span></div>
+        <div class="input-wrap"><input id="duree" type="number" min="1" step="1" placeholder="8"><span class="unit">ans</span></div>
       </div>
     </div>
     <div class="buttons">
       <button id="btnCalcul" class="primary">Calculer</button>
       <button id="btnReset" class="secondary">Réinitialiser</button>
     </div>
-  </div>
+  </section>
 
   <div class="results">
     <div class="stat stat-elec">
       <span class="stat-label">Total électrique</span>
-      <span id="result_elec" class="stat-value"></span>
+      <span id="result_elec" class="stat-value">—</span>
     </div>
     <div class="stat stat-therm">
       <span class="stat-label">Total thermique</span>
-      <span id="result_therm" class="stat-value"></span>
+      <span id="result_therm" class="stat-value">—</span>
     </div>
     <p id="rentabilite" class="rentabilite"></p>
     <p id="error" class="error"></p>
   </div>
 
-  <div class="chart-wrap">
+  <section class="card chart-card">
+    <h2 class="chart-title">Évolution du coût total cumulé</h2>
     <canvas id="chart"></canvas>
-  </div>
+  </section>
 </div>
 
 <script src="script.js"></script>
