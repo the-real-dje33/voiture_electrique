@@ -68,6 +68,7 @@ function breakEven(e,t){
 
 let chart;
 function draw(duree,e,t){
+  if(typeof Chart==='undefined') return;
   const ctx=document.getElementById('chart');
   if(chart) chart.destroy();
 
@@ -146,3 +147,4 @@ btnCalcul.addEventListener('click',calculer);
 btnReset.addEventListener('click',resetData);
 
 loadData();
+calculer();
