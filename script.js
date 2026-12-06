@@ -76,11 +76,18 @@ function draw(duree,e,t){
     data:{
       labels:Array.from({length:duree},(_,i)=>`Année ${i+1}`),
       datasets:[
-        {label:'Électrique',data:e,tension:0.4,borderColor:'#16a34a',backgroundColor:'#16a34a'},
-        {label:'Thermique',data:t,tension:0.4,borderColor:'#ea580c',backgroundColor:'#ea580c'}
+        {label:'Électrique',data:e,tension:0.4,borderColor:'#4ade80',backgroundColor:'rgba(74,222,128,0.12)',fill:true},
+        {label:'Thermique',data:t,tension:0.4,borderColor:'#fb923c',backgroundColor:'rgba(251,146,60,0.12)',fill:true}
       ]
     },
-    options:{animation:{duration:1200}}
+    options:{
+      animation:{duration:1200},
+      plugins:{legend:{labels:{color:'#cbd5e1'}}},
+      scales:{
+        x:{ticks:{color:'#94a3b8'},grid:{color:'rgba(148,163,184,0.1)'}},
+        y:{ticks:{color:'#94a3b8',callback:v=>new Intl.NumberFormat('fr-FR').format(v)+' €'},grid:{color:'rgba(148,163,184,0.1)'}}
+      }
+    }
   });
 }
 
